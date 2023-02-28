@@ -9,15 +9,19 @@ pub type GameHandle = String;
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
+pub struct ServerClient {
+    client: Client,
+}
+
 #[tokio::main]
-pub async fn new_gcp_client() -> Result<Client> {
+pub async fn new_server_client() -> Result<ServerClient> {
     let gcp_client = Client::default().await?;
-    Ok(gcp_client)
+    Ok(ServerClient{client:gcp_client})
 }
 
 #[tokio::main]    
-pub async fn get_dirs_in_bucket(gcp_client: &Client, bucket: String) -> Result<Vec<GameHandle>> {
-    let objects = gcp_client
+pub async fn get_dirs_in_bucket(client: &ServerClient, bucket: String) -> Result<Vec<GameHandle>> {
+    let objects = client.client
         .list_objects(
             &ListObjectsRequest {
                 bucket,
@@ -37,8 +41,8 @@ pub async fn get_dirs_in_bucket(gcp_client: &Client, bucket: String) -> Result<V
 }
 
 #[tokio::main]    
-pub async fn download_object(gcp_client: &Client, bucket: String, object: String, download_location: &str) -> Result<()> {
-    let data = gcp_client
+pub async fn download_object(client: &ServerClient, bucket: String, object: String, download_location: &str) -> Result<()> {
+    let data = client.client
         .download_object(
             &GetObjectRequest {
                 bucket,
@@ -49,7 +53,7 @@ pub async fn download_object(gcp_client: &Client, bucket: String, object: String
             None,
         )
         .await?;
-    fs::write(download_location, &data)?;
+    fs::write(download_location, &data).unwrap();
     Ok(())
 }
 

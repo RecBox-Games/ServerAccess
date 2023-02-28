@@ -6,7 +6,7 @@ pub const DOWNLOAD_LOCATION: &str = "/run/requin/gcp_download";
 
 fn main() {
     println!("Testing ServerAccess");
-    let client = new_gcp_client().unwrap();
+    let client = new_server_client().unwrap();
     let v = get_dirs_in_bucket(&client, BUCKET.to_string());
     println!("directories are {:?}", v.unwrap());
     download_object(&client, BUCKET.to_string(), "sims3/icon".to_string(), DOWNLOAD_LOCATION).unwrap();
