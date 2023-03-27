@@ -1,7 +1,7 @@
 //mod server_access;
 use server_access::*;
 
-pub const BUCKET: &str = "recbox-game-object-v1";
+pub const BUCKET: &str = "gamenite-games-testing";
 pub const DOWNLOAD_LOCATION: &str = "/run/requin/gcp_download";
 
 fn main() {
